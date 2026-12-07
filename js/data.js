@@ -93,9 +93,9 @@ const PRODUCTS_DATA = [
         summary: "Zero-retention client connector for private cloud execution.",
         description: "Auditable, lightweight Python and TypeScript middleware ensuring enterprise manifests, keys, and compliance traces remain isolated within client-controlled cloud environments.",
         techStack: ["Python", "TypeScript", "MIT License", "Zero Retention"],
-        status: "Public Organization",
+        status: "Open Source",
         linkText: "View on GitHub",
-        url: "https://github.com/18138711-canada"
+        url: "https://github.com/kadsam123"
     }
 ];
 
