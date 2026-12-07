@@ -2079,6 +2079,90 @@ footer {
   margin: 0;
 }
 
+/* The Meridiens Convergence (4-Pillar Synthesis Grid) */
+.convergence-thesis-banner {
+  background: var(--logo-navy-deep);
+  color: #f8fafc;
+  border: 1px solid rgba(45, 243, 248, 0.25);
+  border-left: 4px solid var(--logo-cyan-node);
+  border-radius: var(--border-radius);
+  padding: 1.75rem 2rem;
+  margin: 1.5rem 0 2rem 0;
+}
+
+.convergence-thesis-banner p {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--logo-silver-truss);
+  margin: 0;
+}
+
+.convergence-thesis-banner strong {
+  color: #ffffff;
+}
+
+.convergence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.convergence-card {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-secondary);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  transition: var(--transition);
+}
+
+.convergence-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--box-shadow-hover);
+}
+
+.convergence-card.pillar-epc { border-top-color: var(--color-primary); }
+.convergence-card.pillar-aei { border-top-color: var(--logo-navy-deep); }
+.convergence-card.pillar-det { border-top-color: var(--logo-cyan-deep); }
+.convergence-card.pillar-ops { border-top-color: var(--color-accent); }
+
+.convergence-step {
+  font-family: monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--logo-cyan-deep);
+}
+
+.convergence-card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.convergence-card p {
+  font-size: 0.88rem;
+  color: #4b5563;
+  line-height: 1.6;
+  margin: 0;
+  flex-grow: 1;
+}
+
+.convergence-origin {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.65rem;
+  margin-top: 0.25rem;
+}
+
 /* Empirical Pilot Validation Card & BibTeX Citation Block */
 .pilot-validation-card {
   background: #ffffff;
