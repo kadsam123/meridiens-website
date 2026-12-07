@@ -404,6 +404,82 @@
           </tbody>
         </table>
       </div>
+
+      <!-- EMPIRICAL PILOT VALIDATION (v2 EVALUATION SUITE) -->
+      <article class="pilot-validation-card" id="empirical-pilot">
+        <div class="pilot-card-header">
+          <h3 class="pilot-card-title">Empirical Pilot Validation (v2 Evaluation Suite)</h3>
+          <span class="pilot-card-pill">CROSS-FRAME DISSOCIATION PILOT &bull; VERIFIED</span>
+        </div>
+        <div class="pilot-card-body">
+          <p style="font-size: 0.94rem; color: #374151; line-height: 1.65; margin-bottom: 0.75rem;">
+            To empirically test hypotheses <strong>H1–H6</strong> beyond theoretical formulation, the Meridiens Research Lab executed a controlled <strong>cross-frame epistemic dissociation pilot</strong> comparing ungated scalar-confidence language models against our deterministic state-gated control layer under identical regulatory and adversarial framing shifts.
+          </p>
+
+          <div class="pilot-findings-grid">
+            <div class="pilot-finding-item">
+              <h4>1. Elimination of Unverified Framing Drift</h4>
+              <p>
+                Under adversarial and contradictory prompt frames, ungated generative baselines exhibited silent confidence inflation and premature synthesis. Enforcing stateful transition guards halted unverified emission and preserved invariant verdicts across frames.
+              </p>
+            </div>
+            <div class="pilot-finding-item">
+              <h4>2. Reliable Contradiction &amp; Silence Gating</h4>
+              <p>
+                Conflicting statutory inputs consistently transitioned into <code>CONTESTED</code> arbitration queues while out-of-distribution structural probes triggered <code>EPISTEMIC_SILENCE</code> rather than fabricated classifications.
+              </p>
+            </div>
+            <div class="pilot-finding-item">
+              <h4>3. Cryptographic Manifest Reproducibility</h4>
+              <p>
+                Every campaign run was paired with independent judge auditing and SHA-256 manifest hash verification, ensuring deterministic state traces can be reproduced and inspected by external safety evaluators.
+              </p>
+            </div>
+          </div>
+
+          <p class="pilot-disclosure-note">
+            <strong>Evaluation Integrity Notice:</strong> To prevent benchmark contamination and protect operational safety, raw adversarial prompt harnesses, proprietary scoring weights, and internal calibration fixtures are withheld from public publication. Academic and AI safety reviewers may request an institutional review bundle via <a href="contact.html?subject=AEI%20Institutional%20Review%20Bundle" style="color: var(--color-primary); font-weight: 600;">Meridiens Lab Review Intake</a>.
+          </p>
+        </div>
+      </article>
+
+      <!-- CITE THIS WORK (BIBTEX) -->
+      <details class="bibtex-details" id="cite-bibtex">
+        <summary>
+          <span>Cite This Work (BibTeX) &mdash; Mahrouk &amp; Kadri (2025/2026)</span>
+          <span style="font-size: 0.78rem; color: var(--logo-cyan-deep); font-family: monospace;">EXPAND / COPY</span>
+        </summary>
+        <div class="bibtex-body">
+          <div class="bibtex-toolbar">
+            <span>Standard BibTeX records for the AEI Working Monograph and peer-reviewed lineage.</span>
+            <button type="button" class="btn-copy-bibtex" id="copy-bibtex-btn">Copy BibTeX</button>
+          </div>
+          <pre class="bibtex-pre" id="bibtex-content">@techreport{mahrouk2026aei,
+  author      = {Mahrouk, Abdelaali and Kadri, Issam},
+  title       = {Adaptive Epistemic Intelligence: Stateful Epistemic Control Layers in High-Consequence Decision Environments},
+  institution = {Meridiens Research Lab (18138711 CANADA INC.)},
+  year        = {2026},
+  type        = {Working Monograph},
+  url         = {https://www.meridiens.co/research.html}
+}
+
+@article{mahrouk2025interpretability,
+  author  = {Mahrouk, Abdelaali and others},
+  title   = {Epistemic Limits of Local Interpretability in Self-Modulating Cognitive Architectures},
+  journal = {Frontiers in Artificial Intelligence},
+  year    = {2025},
+  month   = {dec}
+}
+
+@article{mahrouk2025neuroergonomic,
+  author  = {Mahrouk, Abdelaali and others},
+  title   = {Symbolic Feedback for Transparent Fault Anticipation in Neuroergonomic Interfaces},
+  journal = {Frontiers in Robotics and AI},
+  year    = {2025},
+  month   = {nov}
+}</pre>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -610,6 +686,32 @@
 
       // Initial state
       applyScenario('corroborated');
+
+      // BibTeX Copy Handler
+      const copyBtn = document.getElementById('copy-bibtex-btn');
+      const bibtexPre = document.getElementById('bibtex-content');
+      if (copyBtn && bibtexPre) {
+        copyBtn.addEventListener('click', async () => {
+          const text = bibtexPre.textContent.trim();
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(text);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = text;
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+            }
+            const orig = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => { copyBtn.textContent = orig; }, 2000);
+          } catch (err) {
+            copyBtn.textContent = 'Select & Copy';
+          }
+        });
+      }
     });
   </script>
 

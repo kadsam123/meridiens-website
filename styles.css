@@ -1165,9 +1165,13 @@ footer {
 }
 
 /* Badges */
-.badge.platform { background: var(--color-secondary); color: #fff; }
-.badge.agentic { background: var(--color-primary); color: #fff; }
-.badge.opensource { background: var(--color-accent); color: var(--color-text); }
+.badge.platform,
+.badge.trade { background: var(--color-secondary); color: #fff; }
+.badge.agentic,
+.badge.civil-bim { background: var(--color-primary); color: #fff; }
+.badge.opensource,
+.badge.standards { background: var(--color-accent); color: var(--color-text); }
+.badge.protocols { background: var(--logo-navy-deep); color: var(--logo-cyan-node); border: 1px solid rgba(45, 243, 248, 0.35); }
 .badge.consulting { background: #38302D; color: #fff; }
 
 .tag {
@@ -2075,6 +2079,163 @@ footer {
   margin: 0;
 }
 
+/* Empirical Pilot Validation Card & BibTeX Citation Block */
+.pilot-validation-card {
+  background: #ffffff;
+  border: 1px solid var(--logo-silver-truss);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  margin-top: 2.5rem;
+  box-shadow: var(--box-shadow);
+}
+
+.pilot-card-header {
+  background: var(--logo-navy-deep);
+  color: #ffffff;
+  padding: 1.25rem 1.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  border-bottom: 2px solid var(--logo-cyan-deep);
+}
+
+.pilot-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.pilot-card-pill {
+  font-family: monospace;
+  font-size: 0.74rem;
+  color: var(--logo-cyan-node);
+  background: rgba(45, 243, 248, 0.12);
+  border: 1px solid rgba(45, 243, 248, 0.35);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+
+.pilot-card-body {
+  padding: 1.75rem;
+}
+
+.pilot-findings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin: 1.25rem 0;
+}
+
+.pilot-finding-item {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--logo-cyan-deep);
+  border-radius: 4px;
+  padding: 1rem 1.15rem;
+}
+
+.pilot-finding-item h4 {
+  font-size: 0.92rem;
+  color: var(--color-text);
+  margin-bottom: 0.4rem;
+}
+
+.pilot-finding-item p {
+  font-size: 0.85rem;
+  color: #4b5563;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.pilot-disclosure-note {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+  line-height: 1.55;
+}
+
+.bibtex-details {
+  margin-top: 1.5rem;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+.bibtex-details summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1rem 1.5rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--color-academic-slate);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--color-neutral-light);
+  transition: var(--transition);
+}
+
+.bibtex-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.bibtex-details summary:hover {
+  background: #ebe5dd;
+}
+
+.bibtex-body {
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.bibtex-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.btn-copy-bibtex {
+  background: var(--logo-navy-deep);
+  color: #ffffff;
+  border: 1px solid var(--logo-navy-deep);
+  border-radius: 4px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-copy-bibtex:hover {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+}
+
+.bibtex-pre {
+  background: var(--logo-navy-deep);
+  color: var(--logo-silver-truss);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  padding: 1rem 1.2rem;
+  border-radius: 4px;
+  overflow-x: auto;
+  margin: 0;
+  white-space: pre;
+}
+
 /* ==========================================================================
    PRINT OPTIMIZATION ENGINE (@media print)
    Generates a clean, publication-ready academic white-paper
@@ -2097,6 +2258,7 @@ footer {
   footer,
   .site-nav,
   .btn-academic-print,
+  .btn-copy-bibtex,
   .scenario-bar,
   .btn,
   .region-selector-container,
@@ -2139,11 +2301,33 @@ footer {
   .contrast-card,
   .bridge-card,
   .person-card,
+  .pilot-validation-card,
+  .bibtex-details,
   .thesis-box {
     border: 1px solid #cccccc !important;
     box-shadow: none !important;
     page-break-inside: avoid !important;
     background: #ffffff !important;
+  }
+
+  .pilot-card-header {
+    background: #f1f5f9 !important;
+    color: #000000 !important;
+    border-bottom: 1px solid #999999 !important;
+  }
+
+  .pilot-card-title,
+  .pilot-card-pill {
+    color: #000000 !important;
+    background: transparent !important;
+    border-color: #666666 !important;
+  }
+
+  .bibtex-pre {
+    background: #f8fafc !important;
+    color: #000000 !important;
+    border: 1px solid #cccccc !important;
+    white-space: pre-wrap !important;
   }
 
   /* State Machine print representation */
