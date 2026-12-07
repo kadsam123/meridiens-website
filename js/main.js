@@ -7,8 +7,10 @@
 document.addEventListener("DOMContentLoaded", () => {
     initNavbarShadow();
     initActiveLink();
-    initProductFilters();
-    renderProducts("all");
+    const initialCategory = getInitialCategoryFromUrl();
+    initProductFilters(initialCategory);
+    renderProducts(initialCategory);
+    scrollToHashTarget();
     renderServices();
     initContactForm();
 });
@@ -47,14 +49,39 @@ function initActiveLink() {
 }
 
 /**
+ * Read optional ?cat=<id> query parameter and validate against ECOSYSTEM_CATEGORIES
+ */
+function getInitialCategoryFromUrl() {
+    if (typeof ECOSYSTEM_CATEGORIES === "undefined") return "all";
+    const catParam = new URLSearchParams(window.location.search).get("cat");
+    if (!catParam) return "all";
+    const isValid = ECOSYSTEM_CATEGORIES.some(c => c.id === catParam);
+    return isValid ? catParam : "all";
+}
+
+/**
+ * Scroll smoothly to a URL hash target after dynamic cards are rendered
+ */
+function scrollToHashTarget() {
+    const hash = window.location.hash;
+    if (!hash || hash.length < 2) return;
+    const target = document.getElementById(hash.slice(1));
+    if (target) {
+        requestAnimationFrame(() => {
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+    }
+}
+
+/**
  * Initialize dynamic filters for Product / Systems Lab
  */
-function initProductFilters() {
+function initProductFilters(activeCategory = "all") {
     const filterContainer = document.getElementById("filter-container");
     if (!filterContainer) return;
 
     filterContainer.innerHTML = ECOSYSTEM_CATEGORIES.map(cat => `
-        <button class="filter-btn ${cat.id === 'all' ? 'active' : ''}" data-category="${cat.id}">
+        <button class="filter-btn ${cat.id === activeCategory ? 'active' : ''}" data-category="${cat.id}">
             ${cat.label}
         </button>
     `).join("");
@@ -86,8 +113,11 @@ function renderProducts(category = "all") {
         return;
     }
 
-    container.innerHTML = filtered.map(item => `
-        <article class="card product-card">
+    container.innerHTML = filtered.map(item => {
+        const isExternal = /^https?:\/\//i.test(item.url);
+        const linkAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return `
+        <article class="card product-card" id="${item.id}">
             <div class="card-header">
                 <span class="badge ${item.category}">${item.badge}</span>
                 <span class="status-indicator">${item.status}</span>
@@ -99,10 +129,11 @@ function renderProducts(category = "all") {
                 ${item.techStack.map(t => `<span class="tag">${t}</span>`).join("")}
             </div>
             <div class="card-footer">
-                <a href="${item.url}" class="cta-link" target="_blank" rel="noopener">${item.linkText} &rarr;</a>
+                <a href="${item.url}" class="cta-link"${linkAttrs}>${item.linkText} &rarr;</a>
             </div>
         </article>
-    `).join("");
+        `;
+    }).join("");
 }
 
 /**

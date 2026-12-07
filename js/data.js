@@ -34,7 +34,7 @@ const PRODUCTS_DATA = [
         techStack: ["CrewAI", "Google Gemini API", "Neo4j", "BYOK Architecture"],
         status: "Active Deployment",
         linkText: "Explore Engine",
-        url: "https://flow.meridiens.co"
+        url: "https://meridian-tariff-shield.streamlit.app/"
     },
     {
         id: "relief-intake",
@@ -46,7 +46,7 @@ const PRODUCTS_DATA = [
         techStack: ["FastAPI", "Deterministic Rule Engine", "ReportLab"],
         status: "Live Beta",
         linkText: "Access Diagnostic",
-        url: "#"
+        url: "contact.html?subject=Emergency%20Relief%20Engine%20Inquiry"
     },
     {
         id: "byok-connector",

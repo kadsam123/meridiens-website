@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Adaptive Epistemic Intelligence (AEI) | Meridiens Research Lab</title>
   <meta name="description" content="Foundational research on Adaptive Epistemic Intelligence (AEI), transitioning from output-centric generative AI to stateful epistemic control layers.">
+  <link rel="canonical" href="https://www.meridiens.co/research.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Meridiens">
+  <meta property="og:title" content="Adaptive Epistemic Intelligence (AEI) | Meridiens Research Lab">
+  <meta property="og:description" content="Transitioning from output-centric generative AI to stateful epistemic control layers in high-consequence decision environments.">
+  <meta property="og:url" content="https://www.meridiens.co/research.html">
+  <meta property="og:image" content="https://www.meridiens.co/assets/meridiens-brand-banner.jpg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -13,7 +21,10 @@
   <header>
     <div class="container">
       <nav class="site-nav">
-        <a href="index.html" class="logo">MERIDIENS</a>
+        <a href="index.html" class="logo">
+          <img src="assets/meridiens-mark.svg" alt="Meridiens geometric M-truss emblem" class="logo-mark" width="34" height="34">
+          <span class="logo-wordmark">MERIDIENS<span class="logo-tld">.CO</span></span>
+        </a>
         <div class="nav-links">
           <a href="products.html">Solutions</a>
           <a href="research.html" class="active">Research</a>
@@ -71,7 +82,7 @@
       <h2 style="font-size: 2.1rem; margin-bottom: 1rem;">The Failure of Scalar Probabilistic Confidence</h2>
       
       <p style="font-size: 1.05rem; line-height: 1.7; color: var(--color-text); margin-bottom: 1.5rem;">
-        Modern generative language models evaluate epistemic validity through token probability likelihoods or post-hoc scalar confidence metrics: $P(\text{valid} \mid x) \in [0, 1]$. In low-stakes conversational applications, this scalar abstraction is sufficient. However, in <strong>high-consequence regulatory, international trade, and structural engineering environments</strong>, scalar confidence fails fundamentally.
+        Modern generative language models evaluate epistemic validity through token probability likelihoods or post-hoc scalar confidence metrics: <span class="math-inline"><i>P</i>(valid | <i>x</i>) &isin; [0, 1]</span>. In low-stakes conversational applications, this scalar abstraction is sufficient. However, in <strong>high-consequence regulatory, international trade, and structural engineering environments</strong>, scalar confidence fails fundamentally.
       </p>
 
       <div class="thesis-grid">
@@ -109,7 +120,7 @@
           The Epistemic State Tuple Formulation
         </h3>
         <p style="font-size: 0.95rem; color: #374151; line-height: 1.6; margin-bottom: 0.75rem;">
-          In Adaptive Epistemic Intelligence, any proposition or regulatory calculation $\psi$ is governed by a state vector $\mathbf{E}(\psi, t)$:
+          In Adaptive Epistemic Intelligence, any proposition or regulatory calculation <span class="math-inline">&psi;</span> is governed by a state vector <span class="math-inline"><b>E</b>(&psi;, <i>t</i>)</span>:
         </p>
         <div class="formula-block">
           E(&psi;, t) = &lang; s, &Delta;FD, &Delta;&sup2;FD, DT, &tau;, &Phi; &rang;
@@ -190,7 +201,7 @@
         <div class="widget-header">
           <div>
             <div class="widget-title">
-              <span style="display:inline-block; width:10px; height:10px; background:#10b981; border-radius:50%; box-shadow:0 0 8px #10b981;"></span>
+              <span style="display:inline-block; width:10px; height:10px; background:var(--logo-cyan-node); border-radius:50%; box-shadow:0 0 8px var(--logo-cyan-node);"></span>
               AEI Dynamic State Transition Engine (v1.2)
             </div>
             <span style="font-size:0.8rem; color:#94a3b8;">Deterministic Control Substrate for Regulatory Reasoning</span>
@@ -277,7 +288,7 @@
                 <span>●</span> PROCEED &bull; FORMAL AFFIDAVIT AUTHORIZED
               </div>
             </div>
-            <div style="font-family:monospace; font-size:0.8rem; color:#38bdf8;" id="telemetry-readout">
+            <div style="font-family:monospace; font-size:0.8rem; color:var(--logo-cyan-node);" id="telemetry-readout">
               DT: 0.02 | &Delta;FD: 0.00 | Horizon: VALID | Entropy: 0.04 nats
             </div>
           </div>
@@ -425,7 +436,7 @@
           <span class="bridge-primitive">AEI Primitive 2: Contradiction Dynamics</span>
           <h3 class="bridge-target">Section 338 vs. Section 232 Tariff Shield (Meridian)</h3>
           <div class="bridge-arrow">
-            <span>&rarr; In Production at flow.meridiens.co</span>
+            <span>&rarr; Live Deployment at meridian-tariff-shield.streamlit.app</span>
           </div>
           <p style="font-size: 0.9rem; color: #4b5563; line-height: 1.6; flex-grow: 1;">
             Commercial manifests entering the USMCA corridor encounter mutually conflicting executive edicts. The contradiction arbitration engine calculates Dialectical Tension (DT) in real time, isolating tariff vulnerabilities and automatically formatting Section 232 exemption affidavits.
