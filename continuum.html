@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>MERIDIENS // CONTINUUM — Institutional Memory &amp; Metaprogramming Field Log</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css?v=20261208">
+</head>
+<body data-mode="metaprogramming">
+
+  <!-- PRECISION TELEMETRY TOPBAR -->
+  <header class="meta-topbar">
+    <div class="meta-container meta-topbar-inner">
+      <div class="meta-brand-group">
+        <a href="research.html" class="meta-brand-link" title="Return to Meridiens Research">
+          <img src="assets/meridiens-mark.svg" alt="Meridiens M-truss" width="30" height="30" class="meta-logo-mark">
+          <span class="meta-brand-title">MERIDIENS <span class="meta-slash">//</span> CONTINUUM</span>
+        </a>
+        <span class="meta-telemetry-pill" id="otc-sync-pill">
+          <span class="meta-dot"></span>OTC v1.1.1 &middot; f1f6f08
+        </span>
+      </div>
+
+      <div class="meta-topbar-actions">
+        <div class="meta-session-badge" id="session-user-badge" hidden>
+          <span class="meta-role-chip" id="session-role-chip">L?</span>
+          <span class="meta-user-name" id="session-user-name"></span>
+        </div>
+        <a href="research.html" class="meta-btn meta-btn-ghost">Editorial View</a>
+        <button type="button" class="meta-btn meta-btn-danger" id="btn-logout" hidden>Lock Session</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- UNAUTHENTICATED ACCESS GATE (ZERO RESTRICTED CONTENT IN STATIC DOM) -->
+  <main class="meta-container meta-main">
+    <section id="auth-gate-view" class="meta-auth-gate">
+      <div class="meta-gate-card">
+        <span class="meta-eyebrow">ROLE-GATED INSTITUTIONAL MEMORY // RBAC L0&ndash;L3</span>
+        <h1 class="meta-gate-title">Authenticate to Enter Metaprogramming Mode</h1>
+        <p class="meta-gate-subtitle">
+          Restricted engineering logs, cross-audit diffs, and hold-point sign-offs are served dynamically after bearer token verification. No restricted entries are embedded in client HTML.
+        </p>
+
+        <form id="continuum-gate-form" class="meta-form" autocomplete="off">
+          <div class="meta-field">
+            <label for="gate-identifier">Identifier / Email</label>
+            <input type="text" id="gate-identifier" name="identifier" placeholder="e.g. issam@meridiens.co" required>
+          </div>
+          <div class="meta-field">
+            <label for="gate-token">Access Token / Key</label>
+            <input type="password" id="gate-token" name="access_token" placeholder="mc_l0_..." required>
+          </div>
+          <div class="meta-field">
+            <label for="gate-api-base">RBAC Endpoint <span class="meta-field-hint">(Same-origin local server or production API URL)</span></label>
+            <input type="url" id="gate-api-base" name="api_base" placeholder="http://127.0.0.1:8787">
+          </div>
+          <div id="gate-error" class="meta-alert meta-alert-error" hidden></div>
+          <div class="meta-form-actions">
+            <button type="submit" class="meta-btn meta-btn-primary" id="gate-submit-btn">Verify Credentials &amp; Enter</button>
+          </div>
+        </form>
+
+        <div class="meta-gate-footnote">
+          <strong>Local Dev Setup:</strong> Run <code>python -m continuum_backend.cli bootstrap</code> to generate salted one-time role keys (<code>L0</code>&ndash;<code>L3</code>), then start <code>uvicorn continuum_backend.app:app --port 8787</code>.
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTHENTICATED METAPROGRAMMING CONSOLE -->
+    <section id="console-view" hidden>
+      <!-- Console Overview & Role Capabilities -->
+      <div class="meta-console-header">
+        <div>
+          <span class="meta-eyebrow">INSTITUTIONAL MEMORY &amp; METAPROGRAMMING FIELD LOG</span>
+          <h1 class="meta-console-title">Epistemic &amp; Architectural Continuum</h1>
+          <p class="meta-console-subtitle" id="role-scope-summary"></p>
+        </div>
+        <div class="meta-metrics-strip">
+          <div class="meta-metric-cell">
+            <span class="meta-metric-label">ACCESS TIER</span>
+            <span class="meta-metric-value" id="metric-role">&mdash;</span>
+          </div>
+          <div class="meta-metric-cell">
+            <span class="meta-metric-label">VISIBLE LOGS</span>
+            <span class="meta-metric-value" id="metric-visible">0</span>
+          </div>
+          <div class="meta-metric-cell">
+            <span class="meta-metric-label">LOCKED SEALS</span>
+            <span class="meta-metric-value meta-val-gold" id="metric-validated">0</span>
+          </div>
+          <div class="meta-metric-cell">
+            <span class="meta-metric-label">HOLD-POINTS</span>
+            <span class="meta-metric-value meta-val-terracotta" id="metric-pending">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- L0 ARCHITECT CONTROLS (POPULATED ONLY FOR L0) -->
+      <div id="l0-controls-bar" class="meta-l0-bar" hidden>
+        <div class="meta-l0-bar-actions">
+          <button type="button" class="meta-btn meta-btn-primary" id="btn-toggle-new-entry">[ + APPEND LOG_ENTRY ]</button>
+          <button type="button" class="meta-btn meta-btn-outline" id="btn-toggle-tokens">[ ACCESS TOKENS L1&ndash;L3 ]</button>
+        </div>
+        <span class="meta-l0-hint">L0 Architect Privileges Active &bull; Hold-point sign-off emits SHA-256 seal</span>
+      </div>
+
+      <!-- L0 NEW LOG_ENTRY COMPOSER DRAWER -->
+      <section id="new-entry-drawer" class="meta-drawer" hidden>
+        <div class="meta-drawer-header">
+          <h2>Append Structured LOG_ENTRY</h2>
+          <button type="button" class="meta-btn meta-btn-ghost" id="btn-close-new-entry">Close</button>
+        </div>
+        <form id="new-entry-form" class="meta-form">
+          <div class="meta-grid-3">
+            <div class="meta-field">
+              <label for="ne-id">Entry ID</label>
+              <input type="text" id="ne-id" placeholder="LOG-2026-12-10-OTVB" pattern="^LOG-[A-Z0-9-]+$" required>
+            </div>
+            <div class="meta-field">
+              <label for="ne-stage">Stage / Release</label>
+              <input type="text" id="ne-stage" placeholder="V3.1 / v1.2.0" required>
+            </div>
+            <div class="meta-field">
+              <label for="ne-date">Date (YYYY-MM-DD)</label>
+              <input type="date" id="ne-date" required>
+            </div>
+          </div>
+          <div class="meta-grid-3">
+            <div class="meta-field" style="grid-column: span 2;">
+              <label for="ne-title">Entry Title</label>
+              <input type="text" id="ne-title" placeholder="Concise architectural milestone title" required>
+            </div>
+            <div class="meta-field">
+              <label for="ne-visibility">Initial Visibility Tier</label>
+              <select id="ne-visibility">
+                <option value="L0_ONLY">L0_ONLY (Architect Draft)</option>
+                <option value="L1_COLLAB" selected>L1_COLLAB (Architect + Collaborators)</option>
+                <option value="L2_PARTNER">L2_PARTNER (Institutional Partners on Seal)</option>
+                <option value="L3_CURATED">L3_CURATED (Curated Readers on Seal)</option>
+              </select>
+            </div>
+          </div>
+          <div class="meta-field">
+            <label for="ne-parent">Parent Entry ID (Dependency Edge, optional)</label>
+            <input type="text" id="ne-parent" placeholder="LOG-2026-12-08-V111">
+          </div>
+          <div class="meta-field">
+            <label for="ne-intuition">01 // INTUITION (Architectural / Scientific Hypothesis)</label>
+            <textarea id="ne-intuition" rows="3" required></textarea>
+          </div>
+          <div class="meta-field">
+            <label for="ne-audit">02 // FALSIFICATION / AUDIT (Anomalies, Cross-Review &amp; Edge Cases Caught)</label>
+            <textarea id="ne-audit" rows="3" required></textarea>
+          </div>
+          <div class="meta-field">
+            <label for="ne-invariant">03 // INVARIANT LOCKED (Formal Rule, Schema Constraint, or System Boundary)</label>
+            <textarea id="ne-invariant" rows="3" required></textarea>
+          </div>
+          <div class="meta-grid-2">
+            <div class="meta-field">
+              <label for="ne-commits">Commit / Tag Refs (one per line: <code>repo | ref | note</code>)</label>
+              <textarea id="ne-commits" rows="2" placeholder="open-trade-commons | v1.1.1 (f1f6f08) | Contract consolidation"></textarea>
+            </div>
+            <div class="meta-field">
+              <label for="ne-rfcs">Open RFC Questions (optional, one per line)</label>
+              <textarea id="ne-rfcs" rows="2" placeholder="RFC-06: ..."></textarea>
+            </div>
+          </div>
+          <div id="ne-feedback" class="meta-alert" hidden></div>
+          <div class="meta-form-actions">
+            <button type="submit" class="meta-btn meta-btn-primary">Commit Draft Entry (PENDING_HUMAN_VALIDATION)</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- L0 TOKEN MANAGEMENT DRAWER -->
+      <section id="tokens-drawer" class="meta-drawer" hidden>
+        <div class="meta-drawer-header">
+          <h2>RBAC Access Token Issuance &amp; Revocation (L1&ndash;L3)</h2>
+          <button type="button" class="meta-btn meta-btn-ghost" id="btn-close-tokens">Close</button>
+        </div>
+
+        <form id="issue-token-form" class="meta-form" style="margin-bottom: 1.5rem;">
+          <div class="meta-grid-3">
+            <div class="meta-field">
+              <label for="tok-identifier">Identifier / Email</label>
+              <input type="text" id="tok-identifier" placeholder="researcher@partner.org" required>
+            </div>
+            <div class="meta-field">
+              <label for="tok-name">Display Name</label>
+              <input type="text" id="tok-name" placeholder="Invited Researcher" required>
+            </div>
+            <div class="meta-field">
+              <label for="tok-role">Role Tier</label>
+              <select id="tok-role">
+                <option value="L1">L1 &mdash; COLLABORATOR (Logs, RFCs, Annotations)</option>
+                <option value="L2">L2 &mdash; INSTITUTIONAL PARTNER (Validated Milestones)</option>
+                <option value="L3">L3 &mdash; CURATED READER (Curated Chronicles)</option>
+              </select>
+            </div>
+          </div>
+          <div class="meta-grid-2">
+            <div class="meta-field">
+              <label for="tok-affiliation">Affiliation</label>
+              <input type="text" id="tok-affiliation" placeholder="Mozilla Jury / DEC / Invited Reviewer">
+            </div>
+            <div class="meta-field">
+              <label for="tok-label">Token Label</label>
+              <input type="text" id="tok-label" placeholder="Q4 2026 RFC review">
+            </div>
+          </div>
+          <div id="tok-issued-box" class="meta-alert meta-alert-success" hidden></div>
+          <div class="meta-form-actions">
+            <button type="submit" class="meta-btn meta-btn-primary">Issue One-Time Access Token</button>
+          </div>
+        </form>
+
+        <div class="meta-table-wrap">
+          <table class="meta-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Role</th>
+                <th>User</th>
+                <th>Prefix</th>
+                <th>Label</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="tokens-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- DEPENDENCY GRAPH / TIMELINE RAIL -->
+      <section class="meta-timeline-zone" aria-label="Continuum Dependency Timeline">
+        <div class="meta-zone-head">
+          <span class="meta-zone-label">DEPENDENCY GRAPH &amp; CONTINUUM TIMELINE</span>
+          <span class="meta-zone-meta">Click any node to jump to its audited LOG_ENTRY</span>
+        </div>
+        <div id="continuum-timeline" class="meta-timeline-rail"></div>
+      </section>
+
+      <!-- STRUCTURED LOG_ENTRY STREAM -->
+      <section id="entries-stream" class="meta-entries-stream" aria-label="Continuum Field Log Entries"></section>
+    </section>
+  </main>
+
+  <script src="js/continuum.js?v=20261208"></script>
+</body>
+</html>

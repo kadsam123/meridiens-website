@@ -1,0 +1,14 @@
+# Runtime databases & secrets (never commit to GitHub Pages)
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+continuum_backend/data/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/

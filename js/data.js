@@ -8,7 +8,7 @@
 
 const ECOSYSTEM_CATEGORIES = [
     { id: "all", label: "All" },
-    { id: "standards", label: "Standards & Open Source" },
+    { id: "standards", label: "Open Specs & Source" },
     { id: "trade", label: "Trade & Compliance" },
     { id: "protocols", label: "Deterministic Protocols" },
     { id: "civil-bim", label: "Civil & BIM Engineering" }
@@ -19,7 +19,7 @@ const PRODUCTS_DATA = [
         id: "open-trade-commons",
         title: "Open Trade Commons (OTC)",
         category: "standards",
-        badge: "Open Standard · v1.1.1",
+        badge: "Open Specification · v1.1.1",
         summary: "Open, evidence-based regulatory trade compliance infrastructure.",
         description: "Apache-2.0 and CC BY 4.0 public infrastructure providing JSON Schema 2020-12 and OpenAPI 3.1 specifications so exporters, customs authorities, and independent auditors can inspect, reproduce, and contest regulatory trade decisions.",
         techStack: ["JSON Schema 2020-12", "OpenAPI 3.1", "Apache-2.0", "CC BY 4.0"],
