@@ -37,11 +37,9 @@
   function resolveApiBase() {
     const saved = sessionStorage.getItem(STORAGE_KEYS.apiBase);
     if (saved) return saved.replace(/\/+$/, "");
-    const host = window.location.hostname;
-    if ((host === "127.0.0.1" || host === "localhost") && window.location.port === "8787") {
-      return window.location.origin;
-    }
-    return "http://127.0.0.1:8787";
+    const meta = document.querySelector('meta[name="continuum-api"]');
+    if (meta && meta.content) return meta.content.replace(/\/+$/, "");
+    return "";
   }
 
   async function apiFetch(path, options = {}) {
@@ -416,6 +414,12 @@
       const accessToken = document.getElementById("gate-token").value.trim();
       const apiBase = document.getElementById("gate-api-base").value.trim().replace(/\/+$/, "") || resolveApiBase();
 
+      if (!apiBase) {
+        errBox.textContent = "Please provide the deployed Continuum RBAC API URL, or request institutional access via info@meridiens.co.";
+        errBox.hidden = false;
+        return;
+      }
+
       state.apiBase = apiBase;
       sessionStorage.setItem(STORAGE_KEYS.apiBase, apiBase);
       submitBtn.disabled = true;
@@ -438,7 +442,7 @@
         await enterAuthenticatedConsole();
       } catch (err) {
         errBox.textContent = err.message === "Failed to fetch"
-          ? `Cannot reach RBAC API at ${apiBase}. Start uvicorn continuum_backend.app:app --port 8787 locally or provide your deployed API URL.`
+          ? `Cannot reach the configured Continuum RBAC API at ${apiBase}. Verify the endpoint URL or contact info@meridiens.co.`
           : err.message;
         errBox.hidden = false;
       } finally {

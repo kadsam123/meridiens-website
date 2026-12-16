@@ -48,8 +48,8 @@ const PRODUCTS_DATA = [
         description: "Verifiable compliance engine built for cross-border tariff engineering, HS classification, and structured Trade Decision Passports with machine-to-machine settlement readiness and private BYOK deployment.",
         techStack: ["Trade Decision Passports", "Tariff Screening", "M2M Settlement", "BYOK"],
         status: "Active Deployment",
-        linkText: "Explore Engine",
-        url: "https://meridian-tariff-shield.streamlit.app/"
+        linkText: "Request Access",
+        url: "contact.html?subject=Meridian%20Flow%20Evaluation%20Access"
     },
     {
         id: "atlas-corr",
@@ -60,8 +60,8 @@ const PRODUCTS_DATA = [
         description: "Connects AI coding agents (Claude Code, Cursor, VS Code) and trade portals to deterministic compliance verification and cross-border corridor modeling through standardized MCP and SKILL interfaces.",
         techStack: ["MCP", "SKILL.md", "Corridor Modeling", "API Gateway"],
         status: "Production Ready",
-        linkText: "Launch Portal",
-        url: "https://atlas-corr.meridiens.co/sme.html"
+        linkText: "Request Access",
+        url: "contact.html?subject=AtlasCorr%20AI%20Evaluation%20Access"
     },
     {
         id: "dzair-teranga",

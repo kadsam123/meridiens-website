@@ -15,12 +15,7 @@
     if (saved) return saved;
     const meta = document.querySelector('meta[name="continuum-api"]');
     if (meta && meta.content) return meta.content.replace(/\/+$/, "");
-    const host = window.location.hostname;
-    if (host === "127.0.0.1" || host === "localhost") {
-      if (window.location.port === "8787") return window.location.origin;
-      return "http://127.0.0.1:8787";
-    }
-    return "http://127.0.0.1:8787";
+    return "";
   }
 
   function buildModal() {
@@ -51,17 +46,17 @@
         <form id="continuum-modal-form" class="continuum-modal-form" autocomplete="off">
           <div class="continuum-modal-field">
             <label for="cm-identifier">Identifier / Email</label>
-            <input type="text" id="cm-identifier" name="identifier" placeholder="issam@meridiens.co" required>
+            <input type="text" id="cm-identifier" name="identifier" placeholder="name@institution.org" required>
           </div>
           <div class="continuum-modal-field">
             <label for="cm-token">Access Token / Key</label>
-            <input type="password" id="cm-token" name="access_token" placeholder="mc_l0_..." required>
+            <input type="password" id="cm-token" name="access_token" placeholder="Issued role access key" required>
           </div>
           <details class="continuum-modal-endpoint">
-            <summary>RBAC Endpoint Configuration (Local Dev / Production)</summary>
+            <summary>RBAC Endpoint Configuration</summary>
             <div class="continuum-modal-field" style="margin-top: 0.65rem;">
-              <label for="cm-api-base">FastAPI RBAC Base URL</label>
-              <input type="url" id="cm-api-base" name="api_base" value="${resolveDefaultApiBase()}">
+              <label for="cm-api-base">Continuum RBAC API URL</label>
+              <input type="url" id="cm-api-base" name="api_base" value="${resolveDefaultApiBase()}" placeholder="https://api.meridiens.co">
             </div>
           </details>
 
@@ -102,6 +97,12 @@
       const accessToken = document.getElementById("cm-token").value.trim();
       const apiBase = document.getElementById("cm-api-base").value.trim().replace(/\/+$/, "");
 
+      if (!apiBase) {
+        errorEl.textContent = "Configure your deployed Continuum RBAC API URL under Endpoint Configuration, or request institutional access via info@meridiens.co.";
+        errorEl.hidden = false;
+        return;
+      }
+
       submitBtn.disabled = true;
       submitBtn.textContent = "Verifying RBAC Token...";
 
@@ -121,7 +122,7 @@
         window.location.href = "continuum.html";
       } catch (err) {
         errorEl.textContent = err.message === "Failed to fetch"
-          ? `Cannot reach RBAC API at ${apiBase}. Start the local FastAPI server (uvicorn continuum_backend.app:app --port 8787) or set the production API URL.`
+          ? `Cannot reach the configured Continuum RBAC API at ${apiBase}. Verify the endpoint URL or contact info@meridiens.co.`
           : err.message;
         errorEl.hidden = false;
       } finally {

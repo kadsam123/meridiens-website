@@ -47,15 +47,15 @@
         <form id="continuum-gate-form" class="meta-form" autocomplete="off">
           <div class="meta-field">
             <label for="gate-identifier">Identifier / Email</label>
-            <input type="text" id="gate-identifier" name="identifier" placeholder="e.g. issam@meridiens.co" required>
+            <input type="text" id="gate-identifier" name="identifier" placeholder="name@institution.org" required>
           </div>
           <div class="meta-field">
             <label for="gate-token">Access Token / Key</label>
-            <input type="password" id="gate-token" name="access_token" placeholder="mc_l0_..." required>
+            <input type="password" id="gate-token" name="access_token" placeholder="Issued role access key" required>
           </div>
           <div class="meta-field">
-            <label for="gate-api-base">RBAC Endpoint <span class="meta-field-hint">(Same-origin local server or production API URL)</span></label>
-            <input type="url" id="gate-api-base" name="api_base" placeholder="http://127.0.0.1:8787">
+            <label for="gate-api-base">RBAC Endpoint <span class="meta-field-hint">(Deployed private Continuum API URL)</span></label>
+            <input type="url" id="gate-api-base" name="api_base" placeholder="https://api.meridiens.co">
           </div>
           <div id="gate-error" class="meta-alert meta-alert-error" hidden></div>
           <div class="meta-form-actions">
@@ -64,7 +64,7 @@
         </form>
 
         <div class="meta-gate-footnote">
-          <strong>Local Dev Setup:</strong> Run <code>python -m continuum_backend.cli bootstrap</code> to generate salted one-time role keys (<code>L0</code>&ndash;<code>L3</code>), then start <code>uvicorn continuum_backend.app:app --port 8787</code>.
+          <strong>Institutional Access:</strong> Role-gated space for Meridiens Research Lab architects, collaborators, and institutional reviewers. Request credentials via <a href="mailto:info@meridiens.co" style="color: var(--meta-cyan);">info@meridiens.co</a>.
         </div>
       </div>
     </section>
@@ -250,6 +250,6 @@
     </section>
   </main>
 
-  <script src="js/continuum.js?v=20261208"></script>
+  <script src="js/continuum.js?v=20261216"></script>
 </body>
 </html>

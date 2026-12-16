@@ -87,9 +87,7 @@
 
         <!-- Form Column -->
         <div class="contact-form-container">
-          <!-- Formspree Integration Form
-               To activate, replace "your_formspree_id" in the action attribute with your actual Formspree endpoint ID -->
-          <form id="contact-form" action="https://formspree.io/f/your_formspree_id" method="POST" enctype="multipart/form-data">
+          <form id="contact-form" action="mailto:info@meridiens.co" method="POST" enctype="text/plain">
             
             <div class="form-row">
               <div class="form-group">
@@ -104,35 +102,23 @@
 
             <div class="form-row">
               <div class="form-group">
-                <label for="company" class="form-label">Company Name</label>
-                <input type="text" id="company" name="company" class="form-control" placeholder="Acme Corp">
+                <label for="company" class="form-label">Organization</label>
+                <input type="text" id="company" name="company" class="form-control" placeholder="Organization or Institution">
               </div>
               <div class="form-group">
                 <label for="subject" class="form-label">Core Subject *</label>
-                <input type="text" id="subject" name="subject" class="form-control" placeholder="e.g. Pipeline Audit, Agent Integration, BI Dashboard" required>
+                <input type="text" id="subject" name="subject" class="form-control" placeholder="e.g. Research Review, OTC Verification, BYOK Deployment" required>
               </div>
             </div>
 
             <div class="form-group">
               <label for="message" class="form-label">Your Message *</label>
-              <textarea id="message" name="message" class="form-control" placeholder="Please outline your data pipeline challenges, target compliance corridors, or required agent flows..." required></textarea>
+              <textarea id="message" name="message" class="form-control" placeholder="Please outline your evaluation inquiry, target compliance corridor, or integration requirements..." required></textarea>
             </div>
 
-            <div class="form-group">
-              <label class="form-label">Attach Technical Specs (PDF, JSON, Max 10MB)</label>
-              <div class="file-upload-wrapper">
-                <input type="file" id="file-upload" name="attachment" class="file-upload-input" accept=".pdf,.json,.txt,.zip">
-                <div class="file-upload-btn">📎 Choose Specs File</div>
-              </div>
-              <div id="file-name-display" class="file-name-display"></div>
-            </div>
-
-            <!-- Anti-Spam Honeypot Field -->
-            <input type="text" name="_gotcha" style="display:none">
-
-            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: var(--spacing-sm);">Send Inquiry</button>
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: var(--spacing-sm);">Compose Email to info@meridiens.co</button>
             <p style="text-align: center; font-size: 0.8rem; color: var(--color-text-muted); margin-top: 15px;">
-               For enterprise integrations or high-volume usage of the Meridiens Lab systems, contact us for volume-based custom pricing.
+               Submitting opens your email client addressed to <a href="mailto:info@meridiens.co">info@meridiens.co</a> with your inquiry pre-filled. Attach technical specs directly in your email if needed.
             </p>
           </form>
         </div>
@@ -179,8 +165,8 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=20261208"></script>
-  <script src="js/main.js?v=20261208"></script>
-  <script src="js/continuum-auth.js?v=20261208"></script>
+  <script src="js/data.js?v=20261216"></script>
+  <script src="js/main.js?v=20261216"></script>
+  <script src="js/continuum-auth.js?v=20261216"></script>
 </body>
 </html>

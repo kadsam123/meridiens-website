@@ -165,45 +165,49 @@ function renderServices() {
 }
 
 /**
- * Contact Form Subject Autofill & File Display
+ * Contact Form Subject Autofill & Direct mailto: Composer
  */
 function initContactForm() {
   const contactForm = document.getElementById('contact-form');
-  const fileInput = document.getElementById('file-upload');
-  const fileNameDisplay = document.getElementById('file-name-display');
+  if (!contactForm) return;
 
   const urlParams = new URLSearchParams(window.location.search);
   const subjectParam = urlParams.get('subject');
-  if (subjectParam && contactForm) {
+  if (subjectParam) {
+    const subjectField = contactForm.querySelector('input[name="subject"]');
     const messageField = contactForm.querySelector('textarea[name="message"]');
-    if (messageField) {
+    if (subjectField && !subjectField.value) {
+      subjectField.value = subjectParam;
+    }
+    if (messageField && !messageField.value) {
       messageField.value = `I am interested in learning more about: ${subjectParam}.\n\n`;
       messageField.focus();
     }
   }
 
-  if (fileInput && fileNameDisplay) {
-    fileInput.addEventListener('change', () => {
-      if (fileInput.files.length > 0) {
-        fileNameDisplay.textContent = `Selected: ${fileInput.files[0].name} (${(fileInput.files[0].size / 1024).toFixed(1)} KB)`;
-        fileNameDisplay.style.color = 'var(--color-primary)';
-      } else {
-        fileNameDisplay.textContent = '';
-        fileNameDisplay.style.color = 'var(--color-text-muted)';
-      }
-    });
-  }
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = contactForm.querySelector('input[name="name"]').value.trim();
+    const email = contactForm.querySelector('input[type="email"]').value.trim();
+    const companyField = contactForm.querySelector('input[name="company"]');
+    const company = companyField ? companyField.value.trim() : '';
+    const subjectField = contactForm.querySelector('input[name="subject"]');
+    const subject = subjectField ? subjectField.value.trim() : 'Meridiens Studio Inquiry';
+    const message = contactForm.querySelector('textarea[name="message"]').value.trim();
 
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      const email = contactForm.querySelector('input[type="email"]').value.trim();
-      const name = contactForm.querySelector('input[name="name"]').value.trim();
-      const message = contactForm.querySelector('textarea[name="message"]').value.trim();
+    if (!name || !email || !message) {
+      alert('Please fill out all required fields (Name, Email, and Message).');
+      return;
+    }
 
-      if (!name || !email || !message) {
-        e.preventDefault();
-        alert('Please fill out all required fields (Name, Email, and Message).');
-      }
-    });
-  }
+    const bodyLines = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      company ? `Organization: ${company}` : null,
+      '',
+      message
+    ].filter((line) => line !== null).join('\n');
+
+    window.location.href = `mailto:info@meridiens.co?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+  });
 }
