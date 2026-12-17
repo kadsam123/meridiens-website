@@ -60,8 +60,8 @@ const PRODUCTS_DATA = [
         description: "Connects AI coding agents (Claude Code, Cursor, VS Code) and trade portals to deterministic compliance verification and cross-border corridor modeling through standardized MCP and SKILL interfaces.",
         techStack: ["MCP", "SKILL.md", "Corridor Modeling", "API Gateway"],
         status: "Production Ready",
-        linkText: "Request Access",
-        url: "contact.html?subject=AtlasCorr%20AI%20Evaluation%20Access"
+        linkText: "View Plans & Pricing",
+        url: "#pricing"
     },
     {
         id: "dzair-teranga",
@@ -93,7 +93,7 @@ const PRODUCTS_DATA = [
         category: "protocols",
         badge: "HITL Escalation",
         summary: "Human-in-the-loop escalation and verified specialist routing layer.",
-        description: "Operationalizes AEI's EPISTEMIC_SILENCE boundary by converting high-uncertainty regulatory and technical edge cases into structured escalation briefs routed to verified domain specialists.",
+        description: "Operationalizes Adaptive Epistemic Intelligence (AEI) EPISTEMIC_SILENCE boundaries by converting high-uncertainty regulatory and technical edge cases into structured escalation briefs routed to verified domain specialists.",
         techStack: ["HITL Escalation", "Epistemic Silence", "Specialist Routing"],
         status: "Lab Prototype",
         linkText: "Inquire About HITL",
